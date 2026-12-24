@@ -4,7 +4,7 @@ An interactive map of the Phoenix metro. Hover over a ZIP code to see its typica
 home price, its recent price change, and whether a simple model expects it to
 **outperform or lag the metro average** over the next 12 months.
 
-![Map screenshot](docs/screenshots/app-screenshot.png)
+![Map screenshot](doc/screenshots/app-screenshot.png)
 
 ## What it does
 
