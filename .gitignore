@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.github
+zhvi_zip.csv
+table.csv
