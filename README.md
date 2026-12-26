@@ -1,8 +1,8 @@
-# Phoenix ZIP Outlook
+# Phoenix ZIP Outlook (Phoenix Project)
 
 An interactive map of the Phoenix metro. Hover over a ZIP code to see its typical
 home price, its recent price change, and whether a simple model expects it to
-**outperform or lag the metro average** over the next 12 months.
+outperform or lag the metro average over the next 12 months.
 
 ![Map screenshot](doc/screenshots/app-screenshot.png)
 
@@ -20,7 +20,7 @@ and it didn't work (see below).
 
 Everything below is scored on months the models never saw. Training uses months up to
 Nov 2022, and testing uses Dec 2023 onward. The one-year gap is deliberate: each
-training row's answer is the growth over the *following* 12 months, so test months
+training row's answer is the growth over the following 12 months, so test months
 immediately after training would overlap with it.
 
 Errors are mean absolute error in percentage points of 12-month growth (lower is better).
@@ -89,7 +89,7 @@ ahead of the metro tend to keep pulling ahead for a while.
 - Zillow's value is a typical mid-tier home value for the ZIP, not the price of any specific house.
 - Map areas are Census ZIP Code Tabulation Areas (ZCTAs), which approximate ZIP codes;
   a few ZIPs may have no shape.
-- This is a learning project, not financial or investment advice.
+- This is a learning project, not financial or investment advice. I am using this as a basic introduction to Machine Learning.
 
 ## Run it
 
@@ -113,7 +113,7 @@ python build_table.py          # training table from the Zillow file
 python train.py                # optional: reproduces the evaluation above
 python build_outlook.py        # trains the final model, writes zip_outlook.csv
 python download_boundaries.py  # downloads ZIP shapes into static/zips.geojson
-python -m uvicorn app:app --reload
+python -m uvicorn app:app --reload # Run the app
 ```
 
 **3. Open** http://127.0.0.1:8000/ for the map, or http://127.0.0.1:8000/docs for the API.
@@ -146,7 +146,7 @@ train.py                time-split evaluation against baselines
 build_outlook.py        trains the final model, writes zip_outlook.csv
 download_boundaries.py  fetches ZIP shapes for the map
 app.py                  FastAPI service, also serves the map page
-static/                 index.html, map.js, styles.css, zips.geojson
+static/                 index.html, map.js, styles.css, zips.geojson, all other resources
 ```
 
 ## Data sources
@@ -157,7 +157,7 @@ static/                 index.html, map.js, styles.css, zips.geojson
 
 ## Possible next steps
 
-- Automated tests and a Dockerfile (as in my earlier California housing service)
+- Automated tests and a Dockerfile
 - A single refresh command for Zillow's monthly updates
 - A color legend on the map
 - A second feature source (Census income and home-age data) to predict price *levels*
