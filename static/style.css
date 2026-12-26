@@ -1,6 +1,30 @@
 body { 
     margin: 0; 
 }
+
 #map { 
-    height: 100vh; 
+    height: 90vh; 
+}
+
+header {
+    display: flex;                  /* put the children in a row */
+    align-items: center;            /* center them vertically */
+    background-color: #2c3e50;      /* the bar's color */
+    padding: 0 24px;
+    height: 60px;
+}
+
+.brand {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 32px;
+}
+
+.logo {
+    max-width: 70%;
+    max-height: 70%;
+    border-radius: 70%; 
+    padding: 0 5px;
 }

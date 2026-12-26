@@ -6,6 +6,7 @@ from features import FEATURES, add_features
 table = pd.read_csv("table.csv", parse_dates=["month"], dtype={"zip": "string"})
 table = add_features(table)
 
+# Drop rows only if one of them is missing
 known = table.dropna(subset=FEATURES + ["rel_target"])
 model = LinearRegression()
 model.fit(known[FEATURES], known["rel_target"])
