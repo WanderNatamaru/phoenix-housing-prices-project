@@ -6,7 +6,7 @@ app = FastAPI(title="Phoenix ZIP Outlook")
 
 outlook = pd.read_csv("zip_outlook.csv", dtype={"zip": "string"}).set_index("zip")
 
-
+# Returns basic information about a row
 def to_record(zip_code, row):
     return {
         "zip": zip_code,
@@ -31,3 +31,7 @@ def one_zip(zip_code: str):
     return to_record(zip_code, outlook.loc[zip_code])
 
 app.mount("/", StaticFiles(directory="static", html=True))
+
+"""
+python -m uvicorn app:app --reload # Run the app and go to http://127.0.0.1:8000/
+"""
