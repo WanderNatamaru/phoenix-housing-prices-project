@@ -21,7 +21,7 @@ and it didn't work (see below).
 Everything below is scored on months the models never saw. Training uses months up to
 Nov 2022, and testing uses Dec 2023 onward. The one-year gap is deliberate: each
 training row's answer is the growth over the following 12 months, so test months
-immediately after training would overlap with it.
+immediately after training would overlap with it and prevent time leakage.
 
 Errors are mean absolute error in percentage points of 12-month growth (lower is better).
 
